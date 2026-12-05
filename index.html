@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>RepoQuest — изучай проект изнутри</title>
+  <style>
+    :root{color-scheme:light;--paper:#f6f4ef;--ink:#17231f;--muted:#718079;--line:#dce2db;--green:#167653;--mint:#d7f3e5;--orange:#f16e43;--card:#fffefa;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}button,input{font:inherit}button{cursor:pointer}.shell{max-width:1220px;margin:auto;padding:0 34px 64px}.top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:760;letter-spacing:-.04em}.brand-mark{width:29px;height:29px;background:var(--ink);border-radius:9px;display:grid;place-items:center;color:#b4f0ce;font-size:17px}.top-note{color:var(--muted);font-size:12px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:52px 0 38px}.eyebrow{font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:20px;height:1px;background:var(--green)}h1{font-size:clamp(38px,5vw,60px);line-height:.99;letter-spacing:-.07em;margin:16px 0 18px;font-weight:720;max-width:600px}h1 span{color:var(--green)}.lede{font-size:15px;line-height:1.65;color:#596760;max-width:540px;margin:0}.hero-art{min-height:205px;position:relative;border:1px solid #d8dfd7;border-radius:18px;background:radial-gradient(circle at 65% 30%,#e1f3e7 0,transparent 35%),#f0efe8;overflow:hidden;padding:24px}.art-grid{position:absolute;inset:0;background-image:linear-gradient(#e1e5dc 1px,transparent 1px),linear-gradient(90deg,#e1e5dc 1px,transparent 1px);background-size:24px 24px;opacity:.55;mask-image:linear-gradient(110deg,transparent 0,#000 55%)}.orbit{position:absolute;width:170px;height:170px;border:1px solid #a8cdb7;border-radius:50%;right:65px;top:14px}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #bfd8c7;border-radius:50%;inset:20px}.orbit:after{inset:42px}.node{position:absolute;width:38px;height:38px;border:1px solid #b9c9bd;border-radius:11px;background:#fffefa;display:grid;place-items:center;font:12px var(--mono);color:var(--green);box-shadow:0 5px 14px #183c2712}.node.n1{right:132px;top:33px}.node.n2{right:219px;top:92px;background:var(--ink);color:#c2f1d5;border-color:var(--ink)}.node.n3{right:92px;top:130px}.node.n4{right:38px;top:62px}.node-line{position:absolute;height:1px;background:#8db9a0;transform-origin:left}.node-line.l1{width:100px;right:132px;top:89px;transform:rotate(146deg)}.node-line.l2{width:78px;right:105px;top:153px;transform:rotate(-27deg)}.node-line.l3{width:72px;right:71px;top:81px;transform:rotate(45deg)}.art-caption{position:absolute;bottom:16px;left:18px;font:10px var(--mono);color:#718079;letter-spacing:.04em}.prompt{background:var(--ink);border-radius:16px;padding:20px;color:#f3f6f0;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;box-shadow:0 14px 35px #1a302015}.prompt label{grid-column:1/-1;color:#a8c0b1;font:700 10px var(--mono);letter-spacing:.13em;text-transform:uppercase}.input-wrap{display:flex;align-items:center;gap:10px;border-bottom:1px solid #52655a;padding:4px 0 9px}.input-wrap .gh{color:#97b8a3;font-size:17px}.input-wrap input{width:100%;border:0;outline:none;background:transparent;color:#fff;font-family:var(--mono);font-size:14px}.input-wrap input::placeholder{color:#809187}.go{border:0;background:#b9f0ce;color:#173729;border-radius:9px;padding:11px 18px;font-weight:750;transition:.2s}.go:hover{background:#d2f8df;transform:translateY(-1px)}.prompt-foot{grid-column:1/-1;color:#a3b5aa;font-size:11px;margin-top:3px}.prompt-foot button{border:0;padding:0;background:none;color:#c2f1d5;text-decoration:underline;text-underline-offset:3px}.error{color:#ffb49c;font-size:12px;grid-column:1/-1;min-height:0}.error:empty{display:none}.rule{height:1px;background:var(--line)}.dashboard{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:22px;padding-top:25px}.panel{background:var(--card);border:1px solid var(--line);border-radius:15px}.map-panel{padding:22px 24px}.side-panel{padding:22px}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.section-head h2{margin:0;font-size:17px;letter-spacing:-.04em}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.tag{font:10px var(--mono);color:var(--green);background:#e7f6ec;border-radius:5px;padding:5px 7px;white-space:nowrap}.stats{display:flex;gap:22px;margin:23px 0 20px;padding:15px 0;border-block:1px solid #e8ece5}.stat strong{display:block;font:700 17px var(--mono);letter-spacing:-.05em}.stat span{font-size:10px;color:var(--muted)}.file-tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.file{display:flex;align-items:center;gap:9px;border:1px solid #e7ebe5;background:#fff;border-radius:8px;padding:9px 10px;min-width:0}.file .icon{width:23px;height:23px;display:grid;place-items:center;border-radius:6px;background:#f0f3ec;color:#5d7465;font:10px var(--mono);flex:none}.file .path{font:11px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file .kind{margin-left:auto;color:#839087;font-size:10px;white-space:nowrap}.empty-map{color:var(--muted);font-size:12px;padding:17px 0}.quest-list{display:grid;gap:10px;margin-top:21px}.quest{display:grid;grid-template-columns:37px 1fr auto;gap:12px;align-items:center;border:1px solid #e7ebe5;border-radius:10px;padding:12px;background:#fff;transition:.18s}.quest:hover{border-color:#a9cdb5;transform:translateY(-1px)}.qnum{width:34px;height:34px;background:#f0f3ec;border-radius:9px;display:grid;place-items:center;color:#64806d;font:11px var(--mono)}.quest.done .qnum{background:var(--mint);color:var(--green)}.quest h3{font-size:12px;margin:0;letter-spacing:-.02em}.quest p{font-size:11px;color:var(--muted);margin:3px 0 0}.quest .time{font:10px var(--mono);color:#89968e}.quest .qfile{font:10px var(--mono);color:var(--green);margin-top:5px}.quest-actions{display:flex;gap:7px;align-items:center}.open-quest{border:1px solid #dbe3d9;background:#fbfcf8;border-radius:7px;padding:6px 9px;color:var(--ink);font-size:10px;font-weight:650}.open-quest:hover{background:#eaf6ed;border-color:#a8cdb6}.side-title{font-size:14px;letter-spacing:-.03em;margin:0}.side-copy{font-size:11px;color:var(--muted);margin:5px 0 16px}.progress-wrap{height:5px;background:#e8ede6;border-radius:10px;overflow:hidden}.progress{height:100%;width:0;background:var(--green);transition:width .25s}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font:10px var(--mono);margin-top:7px}.insight{margin-top:21px;background:#f3f5ef;border-radius:10px;padding:13px}.insight small{font:700 9px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--green)}.insight p{font-size:11px;line-height:1.55;color:#536159;margin:7px 0 0}.readme-box{margin-top:12px;border-top:1px solid var(--line);padding-top:15px}.readme-box h3{font-size:11px;margin:0 0 7px}.readme-box p{font-size:10px;line-height:1.6;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}.readme-link{display:inline-block;margin-top:9px;color:var(--green);font-size:10px;text-decoration:none;font-weight:700}.placeholder{margin-top:17px;border:1px dashed #cdd7cc;border-radius:10px;padding:16px;color:#78857b;font-size:11px;line-height:1.65}.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#8a958d;font-size:10px}.bottom span:first-child{font-family:var(--mono)}.status{display:inline-flex;align-items:center;gap:7px}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#8db99b}.modal{position:fixed;inset:0;z-index:10;background:#16231fb0;display:none;place-items:center;padding:22px}.modal.show{display:grid}.dialog{width:min(720px,100%);max-height:86vh;overflow:auto;background:#fffefa;border-radius:16px;padding:24px;box-shadow:0 25px 90px #0003}.dialog-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.dialog h2{font-size:20px;letter-spacing:-.05em;margin:0}.dialog .desc{color:var(--muted);font-size:12px;margin:6px 0 16px}.close{border:1px solid var(--line);border-radius:8px;background:#fff;padding:5px 9px}.dialog pre{white-space:pre-wrap;overflow:auto;max-height:48vh;background:#17231f;color:#d8efdf;border-radius:10px;padding:16px;font:11px/1.65 var(--mono)}.dialog pre:empty{display:none}.dialog .hint{background:#f0f5ee;color:#526156;border-radius:8px;padding:11px 13px;font-size:11px;line-height:1.65}.dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}.dialog .complete{border:0;background:var(--green);color:white;border-radius:8px;padding:9px 13px;font-weight:700}.dialog .complete:disabled{opacity:.45;cursor:wait}.loading .go{opacity:.6;pointer-events:none}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:800px){.shell{padding:0 19px 42px}.hero{grid-template-columns:1fr;gap:22px;padding-top:37px}.hero-art{min-height:170px}.dashboard{grid-template-columns:1fr}.top-note{display:none}}
+    @media(max-width:520px){.shell{padding-inline:14px}.hero{padding-top:30px}h1{font-size:43px}.prompt{grid-template-columns:1fr}.prompt label,.prompt-foot,.error{grid-column:1}.go{width:100%}.file-tree{grid-template-columns:1fr}.map-panel,.side-panel{padding:17px}.quest{grid-template-columns:34px 1fr;}.quest .time{grid-column:2}.quest-actions{grid-column:2;justify-content:flex-start}.stats{gap:14px}.stat strong{font-size:15px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="brand-mark">⌘</span>repoquest</div>
+      <div class="top-note">Практическое знакомство с чужим кодом · бесплатно</div>
+    </header>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">код — лучшая документация</div>
+        <h1>Не читай проект.<br><span>Разгадай его.</span></h1>
+        <p class="lede">Вставь ссылку на GitHub‑репозиторий. Получи карту проекта и три маленькие миссии, которые проведут от README до первого теста.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-grid"></div><div class="orbit"></div>
+        <div class="node-line l1"></div><div class="node-line l2"></div><div class="node-line l3"></div>
+        <div class="node n1">md</div><div class="node n2">src</div><div class="node n3">test</div><div class="node n4">CI</div>
+        <div class="art-caption">REPOSITORY → MAP → FIRST CONTRIBUTION</div>
+      </div>
+    </section>
+    <form class="prompt" id="repo-form">
+      <label for="repo-input">Начни с любого публичного проекта</label>
+      <div class="input-wrap"><span class="gh">⌥</span><input id="repo-input" autocomplete="url" spellcheck="false" placeholder="https://github.com/expressjs/express" aria-label="Ссылка на репозиторий GitHub"></div>
+      <button class="go" type="submit">Исследовать ↗</button>
+      <div class="prompt-foot">Без ключа API · анализ только публичных файлов · <button type="button" id="example-btn">попробовать на expressjs/express</button></div>
+      <div class="error" id="error" role="alert"></div>
+    </form>
+    <div class="rule" style="margin-top:24px"></div>
+    <section class="dashboard" aria-live="polite">
+      <div class="panel map-panel">
+        <div class="section-head"><div><h2 id="repo-title">Карта проекта появится здесь</h2><p id="repo-subtitle">Загрузи репозиторий, чтобы увидеть его устройство.</p></div><span class="tag" id="repo-language">READY</span></div>
+        <div class="stats" id="stats">
+          <div class="stat"><strong>—</strong><span>файлов в карте</span></div><div class="stat"><strong>—</strong><span>звёзд GitHub</span></div><div class="stat"><strong>—</strong><span>основной язык</span></div>
+        </div>
+        <div class="section-head"><div><h2 style="font-size:13px">Маршрут исследователя</h2><p>Три коротких шага по реальным файлам проекта.</p></div></div>
+        <div class="quest-list" id="quest-list"><div class="placeholder">В каждой миссии есть конкретный файл и вопрос к нему. Открой файл, найди ответ, отметь шаг — маршрут сохранится в этом браузере.</div></div>
+      </div>
+      <aside class="panel side-panel">
+        <h2 class="side-title">Твой прогресс</h2><p class="side-copy" id="progress-copy">Сначала выбери репозиторий. Маршрут займёт около 10 минут.</p>
+        <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+        <div class="progress-label"><span id="progress-count">0 / 3 миссий</span><span id="progress-percent">0%</span></div>
+        <div class="insight"><small>Почему такой маршрут?</small><p id="insight-text">Сначала цель проекта, затем точка входа, потом проверка качества. Так проще понять не отдельные строки, а как части складываются в работающую систему.</p></div>
+        <div class="readme-box"><h3>О проекте</h3><p id="readme-text">После загрузки покажу описание из README и ссылку на первоисточник.</p><a class="readme-link" id="repo-link" href="#" target="_blank" rel="noreferrer" hidden>Открыть на GitHub ↗</a></div>
+      </aside>
+    </section>
+    <footer class="bottom"><span>repoquest / 001</span><span class="status" id="status">готов к исследованию</span></footer>
+  </main>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="dialog"><div class="dialog-head"><div><h2 id="modal-title">Миссия</h2><p class="desc" id="modal-desc"></p></div><button class="close" id="close-modal" type="button" aria-label="Закрыть">×</button></div><div class="hint" id="modal-hint"></div><pre id="modal-code"></pre><div class="foot"><span id="modal-file" style="font:10px var(--mono);color:#758279"></span><button class="complete" id="complete-quest" type="button">Нашёл ответ ✓</button></div></div>
+  </div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const state = { repo: null, tree: [], quests: [], completed: new Set(), token: 0 };
+    const FILE_TYPES = { md:"DOC", json:"CFG", yml:"CI", yaml:"CI", toml:"CFG", ts:"TS", tsx:"TS", js:"JS", jsx:"JS", py:"PY", go:"GO", rs:"RS", java:"JAVA", rb:"RB", sh:"SH", css:"CSS", html:"HTML", sql:"SQL" };
+    const iconFor = (path) => { const ext = path.split(".").pop().toLowerCase(); return FILE_TYPES[ext] || (path.endsWith("/") ? "DIR" : "FILE"); };
+    const api = (path) => `https://api.github.com/repos/${state.repo.owner}/${state.repo.name}/${path}`;
+    const norm = (p) => p.toLowerCase();
+    function extractRepo(raw) {
+      let url = raw.trim().replace(/\.git$/i, "");
+      if (/^[\w.-]+\/[\w.-]+$/.test(url)) url = `https://github.com/${url}`;
+      try { const u = new URL(url); if (!/(^|\.)github\.com$/i.test(u.hostname)) return null; const parts = u.pathname.split("/").filter(Boolean); if (parts.length < 2) return null; return { owner: decodeURIComponent(parts[0]), name: decodeURIComponent(parts[1]) }; } catch { return null; }
+    }
+    async function gh(path) {
+      const res = await fetch(path.startsWith("https://") ? path : api(path), { headers: { Accept: "application/vnd.github+json" } });
+      if (!res.ok) { if (res.status === 404) throw Error("Репозиторий не найден или он приватный."); if (res.status === 403) throw Error("GitHub ограничил запросы. Подожди минуту и попробуй снова."); throw Error(`GitHub ответил ошибкой ${res.status}.`); }
+      return res.json();
+    }
+    function pick(tree, candidates, fallback) { for (const c of candidates) { const found = tree.find(x => norm(x.path) === c || norm(x.path).endsWith(`/${c}`)); if (found) return found; } return fallback ? tree.find(fallback) : null; }
+    function chooseFiles(tree) {
+      const readme = pick(tree, ["readme.md", "readme.rst", "readme.txt", "readme"]);
+      const manifest = pick(tree, ["package.json", "pyproject.toml", "cargo.toml", "go.mod", "pom.xml", "build.gradle", "gemfile", "composer.json", "makefile"]);
+      const entry = pick(tree, ["src/index.ts", "src/index.js", "src/main.ts", "src/main.js", "src/main.py", "src/lib.rs", "index.ts", "index.js", "main.py", "app.py", "cmd/main.go", "src/index.tsx", "src/app.tsx"], x => /(^|\/)(index|main|app|lib)\.(ts|tsx|js|jsx|py|go|rs)$/.test(norm(x.path)));
+      const tests = pick(tree, ["tests", "test", "__tests__", "spec"], x => /(^|\/)(__tests__|tests?|specs?)(\/|\.|$)/.test(norm(x.path)));
+      const ci = pick(tree, [".github/workflows", "package.json", "pyproject.toml", "cargo.toml", "makefile"], x => /(^|\/)\.(github\/workflows\/.*|circleci\/config\.yml)$/.test(norm(x.path)) || /(^|\/)\.travis\.yml$/.test(norm(x.path)));
+      return { readme, manifest, entry, tests, ci };
+    }
+    function makeQuests(tree, files) {
+      const hasTests = tree.some(x => /(^|\/)(__tests__|tests?|specs?)(\/|\.|$)/.test(norm(x.path)));
+      const testFile = tree.find(x => /(^|\/)(__tests__|tests?|specs?)\/.*\.(test|spec)\./.test(norm(x.path)) || /(^|\/)(__tests__|tests?)\/.*\.(js|ts|py|go|rs)$/.test(norm(x.path)));
+      const testTarget = testFile || files.tests || files.ci || files.manifest;
+      return [
+        { id:"purpose", title:"Пойми замысел", text: files.readme ? "Найди в README обещание проекта и кому он помогает." : "В дереве нет README. По именам файлов сформулируй, что решает проект." , file: files.readme?.path || tree.find(x=>x.type==="blob")?.path, hint:"Открой файл. Своими словами ответь: кто пользователь, какую задачу проект решает, что считается готовым результатом? Хороший ответ — одно конкретное предложение.", time:"2 мин" },
+        { id:"flow", title:"Проследи первый запуск", text: files.manifest ? "Найди команду запуска и перейди к коду, который она запускает." : "Найди вероятную точку входа и проследи первый вызов.", file: files.manifest?.path || files.entry?.path, hint: files.manifest ? `В манифесте найди скрипт запуска или команду сборки. Затем открой точку входа${files.entry ? ` (${files.entry.path})` : ""}. Как данные проходят от запуска до основного действия?` : "Посмотри на импорты и экспортированные функции. Какая функция или модуль запускает основную работу?", time:"4 мин" },
+        { id:"proof", title: hasTests ? "Найди доказательство" : "Найди правила качества", text: hasTests ? "Разбери тест: какое поведение авторы считают важным?" : "Найди, как проект ловит ошибки до выпуска.", file: testTarget?.path, hint: hasTests ? "Открой тест и выпиши проверяемое поведение. Какие входные данные подаются? Что проверяется в результате? Это карта ожидаемого поведения проекта." : "Открой CI или конфигурацию сборки. Какие проверки запускаются автоматически? Если тестов нет, что ты добавил бы первым?", time:"4 мин" }
+      ];
+    }
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+    function persistKey() { return `repoquest:${state.repo.owner}/${state.repo.name}`; }
+    function restoreProgress() { try { state.completed = new Set(JSON.parse(localStorage.getItem(persistKey()) || "[]")); } catch { state.completed = new Set(); } }
+    function render() {
+      const r = state.repo, f = chooseFiles(state.tree);
+      $("repo-title").textContent = `${r.owner}/${r.name}`;
+      $("repo-subtitle").textContent = r.description || `Ветка ${r.default_branch} · публичный репозиторий`;
+      $("repo-language").textContent = (r.language || "OPEN SOURCE").toUpperCase();
+      const files = state.tree.filter(x => x.type === "blob");
+      $("stats").innerHTML = `<div class="stat"><strong>${files.length.toLocaleString("ru-RU")}${state.tree.length >= 1000 ? "+" : ""}</strong><span>файлов в карте</span></div><div class="stat"><strong>${r.stargazers_count.toLocaleString("ru-RU")}</strong><span>звёзд GitHub</span></div><div class="stat"><strong>${escapeHtml(r.language || "—")}</strong><span>основной язык</span></div>`;
+      const chosen = [...new Map([f.readme, f.manifest, f.entry, f.tests, f.ci].filter(Boolean).map(x=>[x.path,x])).values()].slice(0,6);
+      $("file-tree");
+      const list = chosen.length ? chosen.map(x=>`<div class="file"><span class="icon">${iconFor(x.path)}</span><span class="path" title="${escapeHtml(x.path)}">${escapeHtml(x.path)}</span><span class="kind">${x.type==="tree"?"папка":"файл"}</span></div>`).join("") : `<div class="empty-map">Не удалось выделить ключевые файлы. Изучи дерево репозитория вручную.</div>`;
+      const oldFiles = document.querySelector(".file-tree"); if (oldFiles) oldFiles.outerHTML = `<div class="file-tree">${list}</div>`; else $("stats").insertAdjacentHTML("afterend", `<div class="file-tree">${list}</div>`);
+      state.quests = makeQuests(state.tree, f);
+      $("quest-list").innerHTML = state.quests.map((q,i)=>`<article class="quest ${state.completed.has(q.id)?"done":""}"><div class="qnum">${state.completed.has(q.id)?"✓":String(i+1).padStart(2,"0")}</div><div><h3>${escapeHtml(q.title)}</h3><p>${escapeHtml(q.text)}</p><div class="qfile">${q.file?`↳ ${escapeHtml(q.file)}`:"↳ Файлы не найдены"}</div></div><div class="quest-actions"><span class="time">${q.time}</span><button class="open-quest" type="button" data-quest="${q.id}">Открыть</button></div></article>`).join("");
+      $("quest-list").querySelectorAll("[data-quest]").forEach(b=>b.addEventListener("click",()=>openQuest(b.dataset.quest)));
+      updateProgress();
+      const link = $("repo-link"); link.href = r.html_url; link.hidden = false;
+      $("readme-text").textContent = state.readme || "README не найден. Начни с дерева файлов и точки входа.";
+      $("insight-text").textContent = `Маршрут собран из реальных файлов ${r.name}: сначала цель, затем ${f.manifest?.path || f.entry?.path || "точка входа"}, потом ${f.tests?.path || f.ci?.path || "проверки проекта"}.`;
+      $("status").textContent = "карта построена";
+    }
+    function updateProgress() {
+      const n = state.completed.size; $("progress").style.width = `${Math.min(100,n/3*100)}%`; $("progress-count").textContent = `${n} / 3 миссий`; $("progress-percent").textContent = `${Math.round(n/3*100)}%`;
+      $("progress-copy").textContent = n===3 ? "Ты уже знаешь, где проект начинается и как он проверяет себя." : state.repo ? (n ? "Хороший темп. Ещё пара шагов — и проект станет понятнее." : "Около 10 минут. Все задания опираются на файлы репозитория.") : "Сначала выбери репозиторий. Маршрут займёт около 10 минут.";
+    }
+    async function openQuest(id) {
+      const q=state.quests.find(x=>x.id===id); if(!q) return;
+      $("modal-title").textContent=q.title; $("modal-desc").textContent=q.text; $("modal-hint").textContent=q.hint; $("modal-file").textContent=q.file||"файл не найден";
+      $("modal-code").textContent=""; $("complete-quest").disabled=false; $("complete-quest").textContent=state.completed.has(id)?"Миссия выполнена ✓":"Нашёл ответ ✓"; $("complete-quest").dataset.id=id;
+      $("modal").classList.add("show");
+      if(q.file){ $("modal-code").textContent="Загружаю файл…"; try { const data=await gh(`contents/${q.file.split("/").map(encodeURIComponent).join("/")}`); const content=decodeURIComponent(escape(atob(data.content.replace(/\s/g,"")))); $("modal-code").textContent=content.slice(0,6500)+(content.length>6500?"\n\n… показана первая часть файла":""); } catch(e){ $("modal-code").textContent=`Не удалось загрузить файл: ${e.message}\n\nОткрой его напрямую в репозитории.`; } } else { $("modal-code").textContent="В этой миссии нужно исследовать дерево файлов и самому сформулировать ответ."; }
+    }
+    async function loadRepo(raw) {
+      const repo=extractRepo(raw); if(!repo){ $("error").textContent="Вставь ссылку вида github.com/owner/repo или owner/repo."; return; }
+      const token=++state.token; state.repo=repo; $("error").textContent=""; document.body.classList.add("loading"); $("status").textContent="загружаю репозиторий…"; $("repo-title").textContent=`${repo.owner}/${repo.name}`; $("repo-subtitle").textContent="Читаю описание и дерево файлов…";
+      try {
+        const meta=await gh(""); if(token!==state.token)return; state.repo={...repo,...meta};
+        const [treeData,readmeData]=await Promise.all([gh(`git/trees/${encodeURIComponent(meta.default_branch)}?recursive=1`),gh("readme").catch(()=>null)]); if(token!==state.token)return;
+        state.tree=treeData.tree||[]; state.readme=readmeData?.content?decodeURIComponent(escape(atob(readmeData.content.replace(/\s/g,"")))):""; state.readme=state.readme.split("\n").slice(0,8).join("\n").replace(/^#+\s*/gm,"").slice(0,650);
+        restoreProgress(); render();
+      } catch(e){ if(token===state.token){ $("error").textContent=e.message; $("status").textContent="ошибка загрузки"; } }
+      finally { if(token===state.token)document.body.classList.remove("loading"); }
+    }
+    $("repo-form").addEventListener("submit",e=>{e.preventDefault();loadRepo($("repo-input").value);});
+    $("example-btn").addEventListener("click",()=>{ $("repo-input").value="expressjs/express"; loadRepo("expressjs/express"); });
+    $("close-modal").addEventListener("click",()=>$("modal").classList.remove("show"));
+    $("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show");});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("show");});
+    $("complete-quest").addEventListener("click",e=>{const id=e.currentTarget.dataset.id;if(!id)return;state.completed.add(id);localStorage.setItem(persistKey(),JSON.stringify([...state.completed]));$("modal").classList.remove("show");render();});
+  </script>
+</body>
+</html>
