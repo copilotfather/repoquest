@@ -60,7 +60,7 @@
     const state = { repo: null, tree: [], quests: [], completed: new Set(), token: 0 };
     const FILE_TYPES = { md:"DOC", json:"CFG", yml:"CI", yaml:"CI", toml:"CFG", ts:"TS", tsx:"TS", js:"JS", jsx:"JS", py:"PY", go:"GO", rs:"RS", java:"JAVA", rb:"RB", sh:"SH", css:"CSS", html:"HTML", sql:"SQL" };
     const typeFor = (path) => { const ext = path.split(".").pop().toLowerCase(); return FILE_TYPES[ext] || (path.endsWith("/") ? "DIR" : "FILE"); };
-    const api = (path) => `https://api.github.com/repos/${state.repo.owner}/${state.repo.name}/${path}`;
+    const api = (path) => `https://api.github.com/repos/${state.repo.owner}/${state.repo.name}${path ? `/${path}` : ""}`;
     const norm = (p) => p.toLowerCase();
     function extractRepo(raw) {
       let url = raw.trim().replace(/\.git$/i, "");
